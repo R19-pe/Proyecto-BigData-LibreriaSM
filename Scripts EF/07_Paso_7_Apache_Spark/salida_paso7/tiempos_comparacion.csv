@@ -1,0 +1,6 @@
+﻿Motor,TiempoMediano_ms,Iteraciones,Observacion
+SQL Server,0.416,5,Consulta agregada ejecutada en el DW
+PySpark DataFrame,90.780,5,Datos cargados y cacheados previamente
+Spark SQL,512.475,5,Datos cargados y cacheados previamente
+Spark carga,28038.224,1,Extraccion mas creacion y cache del DataFrame
+Spark SQL extremo a extremo,28550.698,5,Carga Spark mas mediana de consulta Spark SQL

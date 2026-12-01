@@ -1,0 +1,43 @@
+﻿// PASO 6 | Medidas DAX documentadas en el informe para Power BI Desktop.
+// Crear estas medidas en el modelo conectado a DW_LibreriaSM.
+
+MEDIDAS PRINCIPALES
+Ingresos =
+SUM(FactVenta[SubTotal])
+Unidades vendidas =
+SUM(FactVenta[Cantidad])
+Cantidad de ventas =
+DISTINCTCOUNT(FactVenta[ID_Venta])
+Ticket promedio =
+DIVIDE([Ingresos], [Cantidad de ventas], 0)
+Promedio de unidades por venta =
+DIVIDE([Unidades vendidas], [Cantidad de ventas], 0)
+MEDIDAS DE CONTROL DEL ETL
+Filas extraídas última carga =
+VAR UltimaCarga =
+    TOPN(
+        1,
+        FILTER(ALL(ETL_Log), ETL_Log[Estado] = "COMPLETADO"),
+        ETL_Log[FechaInicio], DESC,
+        ETL_Log[ETL_ID], DESC
+    )
+RETURN
+    MAXX(UltimaCarga, ETL_Log[FilasExtraidas])
+Filas cargadas última carga =
+VAR UltimaCarga =
+    TOPN(
+        1,
+        FILTER(ALL(ETL_Log), ETL_Log[Estado] = "COMPLETADO"),
+        ETL_Log[FechaInicio], DESC,
+        ETL_Log[ETL_ID], DESC
+    )
+RETURN
+    MAXX(UltimaCarga, ETL_Log[FilasCargadas])
+Completitud de carga (%) =
+DIVIDE([Filas cargadas última carga], [Filas extraídas última carga], 0)
+Estado de consistencia ETL =
+IF(
+    [Filas cargadas última carga] = [Filas extraídas última carga],
+    "COINCIDE",
+    "REVISAR"
+)
